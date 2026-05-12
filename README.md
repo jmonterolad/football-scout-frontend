@@ -3,7 +3,7 @@
 A professional football player scouting dashboard built with React and TypeScript. Visualizes real player performance data and scouting scores to help football clubs identify transfer targets.
 
 ## 🔴 Live App
-> [https://football-scout.vercel.app](https://football-scout.vercel.app)
+> [https://football-scout-frontend-sigma.vercel.app/](https://football-scout-frontend-sigma.vercel.app/)
 
 ## 📊 Overview
 

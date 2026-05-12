@@ -52,7 +52,7 @@ export default function Dashboard() {
       <div style={{ display:'grid', gridTemplateColumns:'repeat(3, 1fr)', gap: 16, marginBottom: 32 }}>
         <StatCard label="Total Players" value={summary?.total_players?.toLocaleString()} icon="👥" />
         <StatCard label="Scored Players" value={summary?.total_scored?.toLocaleString()} icon="📊" color="#3b9eff" />
-        <StatCard label="Leagues" value="3" sub="Premier League · Bundesliga · LaLiga" icon="🏆" color="#ff6b35" />
+        <StatCard label="Leagues" value="5" sub="Premier League · Bundesliga · LaLiga · Serie A · Ligue 1" icon="🏆" color="#ff6b35" />
       </div>
 
       {/* Best by position */}

@@ -63,11 +63,11 @@ export default function Navbar() {
 
       {/* Footer */}
       <div style={{ marginTop: 'auto', padding: '16px 20px', borderTop: '1px solid #1a2e4a' }}>
-        <div style={{ fontSize: '0.7rem', color: '#2a4060', fontFamily: 'DM Mono' }}>
+        <div style={{ fontSize: '0.7rem', color: '#00e5a0', fontFamily: 'DM Mono' }}>
           Season 2024/25
         </div>
-        <div style={{ fontSize: '0.65rem', color: '#1a2e4a', marginTop: 2 }}>
-          Premier League · Bundesliga · LaLiga
+        <div style={{ fontSize: '0.65rem', color: '#00e5a0', marginTop: 2 }}>
+          Premier League · Bundesliga · LaLiga · Serie A · Ligue 1
         </div>
       </div>
     </nav>
