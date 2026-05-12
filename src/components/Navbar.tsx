@@ -1,26 +1,35 @@
 import { NavLink } from 'react-router-dom'
-import { LayoutDashboard, Users, Star, Search } from 'lucide-react'
+import { LayoutDashboard, Users, Star } from 'lucide-react'
 
 const links = [
-  { to: '/',               icon: LayoutDashboard, label: 'Dashboard'       },
-  { to: '/players',        icon: Users,           label: 'Players'         },
-  { to: '/recommendations',icon: Star,            label: 'Recommendations' },
+  { to: '/',                icon: LayoutDashboard, label: 'Dashboard'       },
+  { to: '/players',         icon: Users,           label: 'Players'         },
+  { to: '/recommendations', icon: Star,            label: 'Recommendations' },
 ]
 
-export default function Navbar() {
+interface NavbarProps {
+  isOpen: boolean
+  onClose: () => void
+}
+
+export default function Navbar({ isOpen, onClose }: NavbarProps) {
   return (
-    <nav style={{
-      background: '#0d1829',
-      borderRight: '1px solid #1a2e4a',
-      width: 220,
-      minHeight: '100vh',
-      display: 'flex',
-      flexDirection: 'column',
-      padding: '24px 0',
-      position: 'fixed',
-      top: 0, left: 0,
-      zIndex: 100,
-    }}>
+    <nav
+      className={`sidebar${isOpen ? ' sidebar-open' : ''}`}
+      style={{
+        background: '#0d1829',
+        borderRight: '1px solid #1a2e4a',
+        width: 220,
+        minHeight: '100vh',
+        display: 'flex',
+        flexDirection: 'column',
+        padding: '24px 0',
+        position: 'fixed',
+        top: 0, left: 0,
+        zIndex: 100,
+        transition: 'transform 0.3s ease',
+      }}>
+
       {/* Logo */}
       <div style={{ padding: '0 20px 32px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -28,7 +37,7 @@ export default function Navbar() {
             width: 36, height: 36, borderRadius: 8,
             background: 'linear-gradient(135deg, #00e5a0, #00b37a)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            fontSize: 18,
+            fontSize: 18, flexShrink: 0,
           }}>⚽</div>
           <div>
             <div style={{ fontFamily: 'Rajdhani', fontWeight: 700, fontSize: '1.1rem', letterSpacing: '0.05em', color: '#e2eaf5' }}>
@@ -45,6 +54,7 @@ export default function Navbar() {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 4, padding: '0 12px' }}>
         {links.map(({ to, icon: Icon, label }) => (
           <NavLink key={to} to={to} end={to === '/'}
+            onClick={onClose}
             style={({ isActive }) => ({
               display: 'flex', alignItems: 'center', gap: 12,
               padding: '10px 12px', borderRadius: 8,

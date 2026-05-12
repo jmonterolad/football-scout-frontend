@@ -3,27 +3,27 @@ import { getRecommendations } from '../api/client'
 import { PlayerCard } from '../components'
 
 export default function Recommendations() {
-  const [players, setPlayers] = useState([])
+  const [players, setPlayers] = useState<any[]>([])
   const [loading, setLoading] = useState(false)
   const [filters, setFilters] = useState({
     position: '', max_age: '', min_score: '50', nationality: '', limit: 20
   })
 
-  const fetch = () => {
+  const fetchData = () => {
     setLoading(true)
-    const params = { min_score: filters.min_score || 60, limit: filters.limit }
+    const params: any = { min_score: filters.min_score || 50, limit: filters.limit }
     if (filters.position)    params.position    = filters.position
     if (filters.max_age)     params.max_age     = filters.max_age
     if (filters.nationality) params.nationality = filters.nationality
     getRecommendations(params).then(setPlayers).finally(() => setLoading(false))
   }
 
-  useEffect(() => { fetch() }, [])
+  useEffect(() => { fetchData() }, [])
 
-  const set = (k, v) => setFilters(f => ({ ...f, [k]: v }))
+  const set = (k: string, v: any) => setFilters(f => ({ ...f, [k]: v }))
 
   return (
-    <div style={{ padding: '32px 40px', maxWidth: 1100 }}>
+    <div className="page-content" style={{ padding: '32px 40px', maxWidth: 1100 }}>
 
       {/* Header */}
       <div style={{ marginBottom: 28 }}>
@@ -35,7 +35,7 @@ export default function Recommendations() {
 
       {/* Filters card */}
       <div className="card" style={{ padding: 20, marginBottom: 28 }}>
-        <div style={{ display:'grid', gridTemplateColumns:'repeat(5, 1fr)', gap: 12, marginBottom: 14 }}>
+        <div className="grid-5" style={{ display:'grid', gridTemplateColumns:'repeat(5, 1fr)', gap: 12, marginBottom: 14 }}>
           <select value={filters.position} onChange={e => set('position', e.target.value)}>
             <option value="">All Positions</option>
             <option value="attacker">Attacker</option>
@@ -49,13 +49,13 @@ export default function Recommendations() {
             value={filters.min_score} onChange={e => set('min_score', e.target.value)} />
           <input placeholder="Nationality..." value={filters.nationality}
             onChange={e => set('nationality', e.target.value)} />
-          <select value={filters.limit} onChange={e => set('limit', e.target.value)}>
+          <select value={filters.limit} onChange={e => set('limit', Number(e.target.value))}>
             <option value="10">Top 10</option>
             <option value="20">Top 20</option>
             <option value="50">Top 50</option>
           </select>
         </div>
-        <button className="btn-accent" onClick={fetch}>
+        <button className="btn-accent" onClick={fetchData}>
           🔍 Find Players
         </button>
       </div>
@@ -75,8 +75,8 @@ export default function Recommendations() {
           <div style={{ marginBottom: 12, fontSize:'0.85rem', color:'#5a7a9a' }}>
             {players.length} players found
           </div>
-          <div style={{ display:'grid', gridTemplateColumns:'repeat(2, 1fr)', gap: 12 }}>
-            {players.map(p => <PlayerCard key={p.id} player={p} />)}
+          <div className="grid-2" style={{ display:'grid', gridTemplateColumns:'repeat(2, 1fr)', gap: 12 }}>
+            {players.map((p: any) => <PlayerCard key={p.id} player={p} />)}
           </div>
         </>
       )}

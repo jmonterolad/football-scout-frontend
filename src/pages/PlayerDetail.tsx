@@ -11,8 +11,8 @@ import { ArrowLeft } from 'lucide-react'
 export default function PlayerDetail() {
   const { id } = useParams()
   const navigate = useNavigate()
-  const [player, setPlayer] = useState(null)
-  const [radar,  setRadar]  = useState(null)
+  const [player, setPlayer] = useState<any>(null)
+  const [radar,  setRadar]  = useState<any>(null)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -30,14 +30,14 @@ export default function PlayerDetail() {
     <div style={{ padding: 40, color:'#ff6b35' }}>Player not found.</div>
   )
 
-  const score  = player.scouting_score
-  const stats  = player.stats?.[0]
+  const score     = player.scouting_score
+  const stats     = player.stats?.[0]
   const radarData = radar
     ? Object.entries(radar.metrics).map(([k, v]) => ({ metric: k, value: v }))
     : []
 
   return (
-    <div style={{ padding: '32px 40px', maxWidth: 1000 }}>
+    <div className="page-content" style={{ padding: '32px 40px', maxWidth: 1000 }}>
 
       {/* Back */}
       <button onClick={() => navigate(-1)}
@@ -48,19 +48,19 @@ export default function PlayerDetail() {
       </button>
 
       {/* Profile header */}
-      <div className="card" style={{ padding: 28, marginBottom: 20, display:'flex', gap: 28, alignItems:'center' }}>
+      <div className="card" style={{ padding: 28, marginBottom: 20, display:'flex', gap: 28, alignItems:'center', flexWrap:'wrap' }}>
         {player.photo_url && (
           <img src={player.photo_url} alt={player.name}
             style={{ width: 90, height: 90, borderRadius:'50%', objectFit:'cover',
               border:'3px solid #1a2e4a', flexShrink: 0 }}
-            onError={e => e.target.style.display='none'} />
+            onError={e => (e.target as HTMLImageElement).style.display='none'} />
         )}
-        <div style={{ flex: 1 }}>
-          <div style={{ display:'flex', alignItems:'center', gap: 12, marginBottom: 6 }}>
+        <div style={{ flex: 1, minWidth: 200 }}>
+          <div style={{ display:'flex', alignItems:'center', gap: 12, marginBottom: 6, flexWrap:'wrap' }}>
             <h1 style={{ fontSize:'2rem', fontWeight: 700 }}>{player.name}</h1>
             <PosBadge position={player.position} />
           </div>
-          <div style={{ display:'flex', gap: 24, color:'#5a7a9a', fontSize:'0.875rem', flexWrap:'wrap' }}>
+          <div style={{ display:'flex', gap: 16, color:'#5a7a9a', fontSize:'0.875rem', flexWrap:'wrap' }}>
             <span>🏟️ {player.team?.name}</span>
             <span>🌍 {player.nationality}</span>
             <span>📅 {player.age} years</span>
@@ -71,25 +71,23 @@ export default function PlayerDetail() {
         {score && <ScoreRing score={score.overall_score} size={80} />}
       </div>
 
-      <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap: 20 }}>
+      {/* Scores + Radar */}
+      <div className="grid-2" style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap: 20, marginBottom: 20 }}>
 
-        {/* Scores breakdown */}
         {score && (
           <div className="card" style={{ padding: 24 }}>
             <h3 style={{ fontSize:'1.1rem', fontWeight:600, marginBottom: 16 }}>Scout Scores</h3>
             <ScoreBar label="Overall"     value={score.overall_score}     color="#00e5a0" />
-            {score.attack_score   != null && <ScoreBar label="Attack"      value={score.attack_score}   color="#ff6b35" />}
-            {score.defense_score  != null && <ScoreBar label="Defense"     value={score.defense_score}  color="#a855f7" />}
-            {score.passing_score  != null && <ScoreBar label="Passing"     value={score.passing_score}  color="#3b9eff" />}
-            {score.physical_score != null && <ScoreBar label="Physical"    value={score.physical_score} color="#eab308" />}
+            {score.attack_score      != null && <ScoreBar label="Attack"      value={score.attack_score}      color="#ff6b35" />}
+            {score.defense_score     != null && <ScoreBar label="Defense"     value={score.defense_score}     color="#a855f7" />}
+            {score.passing_score     != null && <ScoreBar label="Passing"     value={score.passing_score}     color="#3b9eff" />}
+            {score.physical_score    != null && <ScoreBar label="Physical"    value={score.physical_score}    color="#eab308" />}
             {score.consistency_score != null && <ScoreBar label="Consistency" value={score.consistency_score} color="#00e5a0" />}
 
             {score.position_rank && (
               <div style={{ marginTop: 16, padding:'10px 14px', background:'#00e5a008',
                 border:'1px solid #00e5a020', borderRadius: 8, textAlign:'center' }}>
-                <span style={{ fontFamily:'DM Mono', fontSize:'0.8rem', color:'#5a7a9a' }}>
-                  Ranked{' '}
-                </span>
+                <span style={{ fontFamily:'DM Mono', fontSize:'0.8rem', color:'#5a7a9a' }}>Ranked </span>
                 <span style={{ fontFamily:'DM Mono', fontSize:'1.1rem', color:'#00e5a0', fontWeight:500 }}>
                   #{score.position_rank}
                 </span>
@@ -101,7 +99,6 @@ export default function PlayerDetail() {
           </div>
         )}
 
-        {/* Radar Chart */}
         {radarData.length > 0 && (
           <div className="card" style={{ padding: 24 }}>
             <h3 style={{ fontSize:'1.1rem', fontWeight:600, marginBottom: 8 }}>Radar Profile</h3>
@@ -121,39 +118,39 @@ export default function PlayerDetail() {
             </ResponsiveContainer>
           </div>
         )}
-
-        {/* Season Stats */}
-        {stats && (
-          <div className="card" style={{ padding: 24, gridColumn: radarData.length > 0 ? 'auto' : '1 / -1' }}>
-            <h3 style={{ fontSize:'1.1rem', fontWeight:600, marginBottom: 16 }}>
-              Season {stats.season} Stats
-            </h3>
-            <div style={{ display:'grid', gridTemplateColumns:'repeat(3, 1fr)', gap: 12 }}>
-              {[
-                { label:'Games',      value: stats.games_played },
-                { label:'Minutes',    value: stats.minutes_played?.toLocaleString() },
-                { label:'Rating',     value: stats.rating?.toFixed(1) },
-                { label:'Goals',      value: stats.goals },
-                { label:'Assists',    value: stats.assists },
-                { label:'Key Passes', value: stats.key_passes },
-                { label:'xG',         value: stats.xg?.toFixed(2) },
-                { label:'xA',         value: stats.xa?.toFixed(2) },
-                { label:'Pass Acc',   value: stats.passes_accuracy ? `${stats.passes_accuracy?.toFixed(0)}%` : '—' },
-                { label:'Tackles',    value: stats.tackles_total },
-                { label:'Duels Won',  value: stats.duels_won_pct ? `${stats.duels_won_pct?.toFixed(0)}%` : '—' },
-                { label:'Dribbles',   value: stats.dribbles_success_pct ? `${stats.dribbles_success_pct?.toFixed(0)}%` : '—' },
-              ].map(({ label, value }) => (
-                <div key={label} style={{ background:'#060d1a', borderRadius: 8, padding:'10px 12px' }}>
-                  <div style={{ fontSize:'0.7rem', color:'#5a7a9a', marginBottom: 2, fontWeight:500 }}>{label}</div>
-                  <div style={{ fontFamily:'DM Mono', fontSize:'1.1rem', color:'#e2eaf5' }}>
-                    {value ?? '—'}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
       </div>
+
+      {/* Season Stats */}
+      {stats && (
+        <div className="card" style={{ padding: 24 }}>
+          <h3 style={{ fontSize:'1.1rem', fontWeight:600, marginBottom: 16 }}>
+            Season {stats.season} Stats
+          </h3>
+          <div className="grid-3" style={{ display:'grid', gridTemplateColumns:'repeat(3, 1fr)', gap: 12 }}>
+            {[
+              { label:'Games',      value: stats.games_played },
+              { label:'Minutes',    value: stats.minutes_played?.toLocaleString() },
+              { label:'Rating',     value: stats.rating?.toFixed(1) },
+              { label:'Goals',      value: stats.goals },
+              { label:'Assists',    value: stats.assists },
+              { label:'Key Passes', value: stats.key_passes },
+              { label:'xG',         value: stats.xg?.toFixed(2) },
+              { label:'xA',         value: stats.xa?.toFixed(2) },
+              { label:'Pass Acc',   value: stats.passes_accuracy ? `${stats.passes_accuracy?.toFixed(0)}%` : '—' },
+              { label:'Tackles',    value: stats.tackles_total },
+              { label:'Duels Won',  value: stats.duels_won_pct ? `${stats.duels_won_pct?.toFixed(0)}%` : '—' },
+              { label:'Dribbles',   value: stats.dribbles_success_pct ? `${stats.dribbles_success_pct?.toFixed(0)}%` : '—' },
+            ].map(({ label, value }) => (
+              <div key={label} style={{ background:'#060d1a', borderRadius: 8, padding:'10px 12px' }}>
+                <div style={{ fontSize:'0.7rem', color:'#5a7a9a', marginBottom: 2, fontWeight:500 }}>{label}</div>
+                <div style={{ fontFamily:'DM Mono', fontSize:'1.1rem', color:'#e2eaf5' }}>
+                  {value ?? '—'}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   )
 }

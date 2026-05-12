@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react'
 import { getSummary, getTopPlayers } from '../api/client'
-import { StatCard, TopPlayerCard, PosBadge } from '../components'
+import { StatCard, TopPlayerCard } from '../components'
 
 const POSITIONS = ['attacker', 'midfielder', 'defender', 'goalkeeper']
 const POS_LABELS = { attacker: 'Attackers', midfielder: 'Midfielders', defender: 'Defenders', goalkeeper: 'Goalkeepers' }
 const POS_ICONS  = { attacker: '⚡', midfielder: '🎯', defender: '🛡️', goalkeeper: '🧤' }
 
 export default function Dashboard() {
-  const [summary, setSummary]   = useState(null)
-  const [topByPos, setTopByPos] = useState({})
-  const [loading, setLoading]   = useState(true)
+  const [summary, setSummary]     = useState(null)
+  const [topByPos, setTopByPos]   = useState({})
+  const [loading, setLoading]     = useState(true)
   const [activePos, setActivePos] = useState('attacker')
 
   useEffect(() => {
@@ -36,7 +36,7 @@ export default function Dashboard() {
   const topPlayers = summary?.top_by_position || {}
 
   return (
-    <div style={{ padding: '32px 40px', maxWidth: 1100 }}>
+    <div className="page-content" style={{ padding: '32px 40px', maxWidth: 1100 }}>
 
       {/* Header */}
       <div style={{ marginBottom: 32 }}>
@@ -49,10 +49,10 @@ export default function Dashboard() {
       </div>
 
       {/* Stat cards */}
-      <div style={{ display:'grid', gridTemplateColumns:'repeat(3, 1fr)', gap: 16, marginBottom: 32 }}>
+      <div className="grid-3" style={{ display:'grid', gridTemplateColumns:'repeat(3, 1fr)', gap: 16, marginBottom: 32 }}>
         <StatCard label="Total Players" value={summary?.total_players?.toLocaleString()} icon="👥" />
         <StatCard label="Scored Players" value={summary?.total_scored?.toLocaleString()} icon="📊" color="#3b9eff" />
-        <StatCard label="Leagues" value="5" sub="Premier League · Bundesliga · LaLiga · Serie A · Ligue 1" icon="🏆" color="#ff6b35" />
+        <StatCard label="Leagues" value={summary?.total_leagues?.toString() || '5'} sub={summary?.league_names || 'Premier League · Bundesliga · LaLiga · Serie A · Ligue 1'} icon="🏆" color="#ff6b35" />
       </div>
 
       {/* Best by position */}
@@ -60,7 +60,7 @@ export default function Dashboard() {
         <h2 style={{ fontSize: '1.3rem', fontWeight: 600, marginBottom: 16, color: '#e2eaf5' }}>
           Best Player by Position
         </h2>
-        <div style={{ display:'grid', gridTemplateColumns:'repeat(4, 1fr)', gap: 12 }}>
+        <div className="grid-4" style={{ display:'grid', gridTemplateColumns:'repeat(4, 1fr)', gap: 12 }}>
           {POSITIONS.map(pos => {
             const p = topPlayers[pos]
             if (!p) return null
@@ -72,7 +72,7 @@ export default function Dashboard() {
                   <img src={p.photo_url} alt={p.name}
                     style={{ width: 56, height: 56, borderRadius:'50%', objectFit:'cover',
                       border:'2px solid #00e5a040', margin:'0 auto 10px', display:'block' }}
-                    onError={e => e.target.style.display='none'} />
+                    onError={e => (e.target as HTMLImageElement).style.display='none'} />
                 )}
                 <div style={{ fontFamily:'Rajdhani', fontWeight:700, fontSize:'1rem' }}>{p.name}</div>
                 <div style={{ fontSize:'0.7rem', color:'#5a7a9a', marginBottom: 8 }}>{p.team}</div>
@@ -85,9 +85,9 @@ export default function Dashboard() {
 
       {/* Top 5 by position */}
       <div>
-        <div style={{ display:'flex', alignItems:'center', gap: 8, marginBottom: 16 }}>
+        <div style={{ display:'flex', alignItems:'center', gap: 8, marginBottom: 16, flexWrap:'wrap' }}>
           <h2 style={{ fontSize:'1.3rem', fontWeight:600 }}>Top 5 Rankings</h2>
-          <div style={{ display:'flex', gap: 6, marginLeft: 16 }}>
+          <div style={{ display:'flex', gap: 6, marginLeft: 16, flexWrap:'wrap' }}>
             {POSITIONS.map(pos => (
               <button key={pos} onClick={() => setActivePos(pos)}
                 style={{

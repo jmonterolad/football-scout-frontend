@@ -15,11 +15,11 @@ export default function Players() {
 
   const fetchPlayers = useCallback(() => {
     setLoading(true)
-    const params = { page, per_page: 20 }
-    if (filters.position)   params.position    = filters.position
-    if (filters.search)     params.search      = filters.search
-    if (filters.min_score)  params.min_score   = filters.min_score
-    if (filters.nationality)params.nationality = filters.nationality
+    const params: any = { page, per_page: 20 }
+    if (filters.position)    params.position    = filters.position
+    if (filters.search)      params.search      = filters.search
+    if (filters.min_score)   params.min_score   = filters.min_score
+    if (filters.nationality) params.nationality = filters.nationality
 
     getPlayers(params)
       .then(setData)
@@ -28,13 +28,13 @@ export default function Players() {
 
   useEffect(() => { fetchPlayers() }, [fetchPlayers])
 
-  const setFilter = (key, val) => {
+  const setFilter = (key: string, val: string) => {
     setFilters(f => ({ ...f, [key]: val }))
     setPage(1)
   }
 
   return (
-    <div style={{ padding: '32px 40px', maxWidth: 1100 }}>
+    <div className="page-content" style={{ padding: '32px 40px', maxWidth: 1100 }}>
 
       {/* Header */}
       <div style={{ marginBottom: 28 }}>
@@ -45,7 +45,7 @@ export default function Players() {
       </div>
 
       {/* Filters */}
-      <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr 1fr 1fr', gap: 12, marginBottom: 24 }}>
+      <div className="grid-4" style={{ display:'grid', gridTemplateColumns:'1fr 1fr 1fr 1fr', gap: 12, marginBottom: 24 }}>
         <div style={{ position:'relative' }}>
           <Search size={14} style={{ position:'absolute', left:10, top:'50%', transform:'translateY(-50%)', color:'#5a7a9a' }} />
           <input placeholder="Search player..."
@@ -76,8 +76,8 @@ export default function Players() {
         </div>
       ) : (
         <>
-          <div style={{ display:'grid', gridTemplateColumns:'repeat(2, 1fr)', gap: 12, marginBottom: 24 }}>
-            {data.data.map(player => (
+          <div className="grid-2" style={{ display:'grid', gridTemplateColumns:'repeat(2, 1fr)', gap: 12, marginBottom: 24 }}>
+            {data.data.map((player: any) => (
               <PlayerCard key={player.id} player={player} />
             ))}
           </div>
