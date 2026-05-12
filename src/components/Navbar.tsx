@@ -1,0 +1,75 @@
+import { NavLink } from 'react-router-dom'
+import { LayoutDashboard, Users, Star, Search } from 'lucide-react'
+
+const links = [
+  { to: '/',               icon: LayoutDashboard, label: 'Dashboard'       },
+  { to: '/players',        icon: Users,           label: 'Players'         },
+  { to: '/recommendations',icon: Star,            label: 'Recommendations' },
+]
+
+export default function Navbar() {
+  return (
+    <nav style={{
+      background: '#0d1829',
+      borderRight: '1px solid #1a2e4a',
+      width: 220,
+      minHeight: '100vh',
+      display: 'flex',
+      flexDirection: 'column',
+      padding: '24px 0',
+      position: 'fixed',
+      top: 0, left: 0,
+      zIndex: 100,
+    }}>
+      {/* Logo */}
+      <div style={{ padding: '0 20px 32px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <div style={{
+            width: 36, height: 36, borderRadius: 8,
+            background: 'linear-gradient(135deg, #00e5a0, #00b37a)',
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+            fontSize: 18,
+          }}>⚽</div>
+          <div>
+            <div style={{ fontFamily: 'Rajdhani', fontWeight: 700, fontSize: '1.1rem', letterSpacing: '0.05em', color: '#e2eaf5' }}>
+              SCOUT
+            </div>
+            <div style={{ fontSize: '0.65rem', color: '#00e5a0', letterSpacing: '0.15em', fontWeight: 600 }}>
+              ANALYTICS
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Links */}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 4, padding: '0 12px' }}>
+        {links.map(({ to, icon: Icon, label }) => (
+          <NavLink key={to} to={to} end={to === '/'}
+            style={({ isActive }) => ({
+              display: 'flex', alignItems: 'center', gap: 12,
+              padding: '10px 12px', borderRadius: 8,
+              textDecoration: 'none',
+              fontFamily: 'Inter', fontWeight: 500, fontSize: '0.875rem',
+              color: isActive ? '#00e5a0' : '#5a7a9a',
+              background: isActive ? '#00e5a015' : 'transparent',
+              borderLeft: isActive ? '2px solid #00e5a0' : '2px solid transparent',
+              transition: 'all 0.15s',
+            })}>
+            <Icon size={16} />
+            {label}
+          </NavLink>
+        ))}
+      </div>
+
+      {/* Footer */}
+      <div style={{ marginTop: 'auto', padding: '16px 20px', borderTop: '1px solid #1a2e4a' }}>
+        <div style={{ fontSize: '0.7rem', color: '#2a4060', fontFamily: 'DM Mono' }}>
+          Season 2024/25
+        </div>
+        <div style={{ fontSize: '0.65rem', color: '#1a2e4a', marginTop: 2 }}>
+          Premier League · Bundesliga · LaLiga
+        </div>
+      </div>
+    </nav>
+  )
+}
