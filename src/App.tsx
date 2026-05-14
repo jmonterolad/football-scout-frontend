@@ -5,6 +5,7 @@ import Dashboard       from './pages/Dashboard'
 import Players         from './pages/Players'
 import PlayerDetail    from './pages/PlayerDetail'
 import Recommendations from './pages/Recommendations'
+import Compare from './pages/Compare'
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -60,6 +61,7 @@ export default function App() {
             <Route path="/players"         element={<Players />} />
             <Route path="/players/:id"     element={<PlayerDetail />} />
             <Route path="/recommendations" element={<Recommendations />} />
+            <Route path="/compare" element={<Compare />} />
           </Routes>
         </main>
 

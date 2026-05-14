@@ -1,9 +1,10 @@
 import { NavLink } from 'react-router-dom'
-import { LayoutDashboard, Users, Star } from 'lucide-react'
+import { LayoutDashboard, Users, Star, GitCompare } from 'lucide-react'
 
 const links = [
   { to: '/',                icon: LayoutDashboard, label: 'Dashboard'       },
   { to: '/players',         icon: Users,           label: 'Players'         },
+  { to: '/compare',         icon: GitCompare,      label: 'Compare'         },
   { to: '/recommendations', icon: Star,            label: 'Recommendations' },
 ]
 
