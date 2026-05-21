@@ -35,4 +35,7 @@ export const getRecommendations = (params = {}) =>
 export const getLeagues = () =>
   api.get('/api/leagues').then(r => r.data)
 
+export const getLeagueOverview = (leagueId: number) =>
+  api.get(`/api/leagues/${leagueId}/overview`).then(r => r.data)
+
 export default api
