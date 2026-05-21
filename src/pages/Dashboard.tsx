@@ -44,7 +44,7 @@ export default function Dashboard() {
           Scout Dashboard
         </h1>
         <p style={{ color: '#5a7a9a', marginTop: 4, fontSize: '0.875rem' }}>
-          Season 2024/25 · Real-time player analytics
+          Season 2024/25 · Historical player analytics
         </p>
       </div>
 
